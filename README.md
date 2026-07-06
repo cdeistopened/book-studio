@@ -1,8 +1,16 @@
 # book-studio
 
-An agentic publishing studio — a suite of [Claude Code](https://claude.ai/code) skills that turn a manuscript or a stack of scans into print-ready, Amazon-KDP-ready books. No InDesign, no page-layout app: the layout engine is CSS + headless Chrome, driven by skills that carry the typographic judgment.
+An agentic publishing studio — a suite of [Claude Code](https://claude.ai/code) skills that turn a manuscript or a stack of scans into print-ready, Amazon-KDP-ready books. No InDesign, no page-layout subscription: the layout engine is CSS + headless Chrome, driven by skills that carry the typographic judgment so you don't have to.
 
-It is the toolkit behind the Catholic Land Movement imprint (Rerum Novarum, Quadragesimo Anno, the *Cross & Plough* facsimiles) and a general-purpose independent-publishing pipeline.
+**Who it's for:** anyone self-publishing on KDP (or any print-on-demand service) who wants repeatable, version-controlled book production instead of hand-nudging boxes in a layout app — indie authors, small presses, public-domain reprinters, zine and journal makers. Everything is plain text and CSS: diff-able, scriptable, and free to run for text-only books (the cloud lanes are optional).
+
+Battle-tested on full production runs — social encyclicals, a distributist book list, and a complete 16-page magazine re-typeset as pure vector — but nothing in the skills is tied to those; they take *your* manuscript, *your* trim size, *your* fonts.
+
+## Quick start
+
+1. Install the [requirements](docs/API-KEYS.md) (headless Chrome, Poppler, Python+Pillow, Node) — no API key needed for text books.
+2. Copy or symlink the `skills/` folders into your Claude Code skills directory.
+3. In your book's folder, invoke **book-workshop** — it routes the job (new manuscript? scan? cover?) to the right lane.
 
 ## What it does
 
@@ -29,9 +37,16 @@ Everything is orchestrated by **book-workshop**, the router: hand it a book-shap
 | **cover-concept** | Cover design — concepts before pixels. |
 | **manuscript-finisher** | Layered proofread + copyedit for a finished manuscript before layout. Deterministic, zero-hallucination passes. |
 | **markitright** | Intake: convert any PDF to clean, publication-ready markdown, figures preserved. |
-| **book-writer** | Sequential book-drafting pipeline (Claude sub-agents, orthogonality enforced). |
-| **book-quality-loop** | 5-judge quality gate for chapters (Human-Detector, Accuracy, …) — blocks publication until passed. |
-| **spin-design** | Package a design handoff folder for a Claude Design session (covers, interiors, brand). |
+| **niche-scout** | Market research: evaluate a KDP niche's profitability (BSR, keyword volume, competition) before you write. |
+| **spin-design** | Package a design handoff folder for a [Claude Design](https://claude.ai/design) session (covers, interiors, brand). |
+
+## Installing the skills
+
+Symlink or copy any `skills/<name>/` into your Claude Code skills directory (`~/.claude/skills/` or a project `.claude/skills/`). **book-workshop** is the front door — start there and it routes to the rest.
+
+## Requirements & keys
+
+See [`docs/API-KEYS.md`](docs/API-KEYS.md). Short version: install headless Chrome + Poppler + Python/Node, and you can produce a full interior and cover wrap with **zero API keys**. `OPENAI_API_KEY` / `GEMINI_API_KEY` unlock the optional image-generation and OCR lanes only.
 
 ## Method notes
 
@@ -39,10 +54,6 @@ Everything is orchestrated by **book-workshop**, the router: hand it a book-shap
 - **Measure, don't eyeball.** Display sizes and margins are derived from scan ink-heights (px→pt), never guessed.
 - **Staffing:** batched Sonnet on the rulebook for production pages; a frontier model verifies each page and writes every new defect into the rulebook; the fix-curve shrinks issue over issue as the rules accrete.
 
-## Installing the skills
-
-Symlink or copy any `skills/<name>/` into your Claude Code skills directory (`~/.claude/skills/` or a project `.claude/skills/`). `book-workshop` is the front door.
-
 ## Status
 
-Working toolkit, actively used. The reference production run (the full *Cross & Plough* v11n3 issue, 16 pages, pure vector) lives in the CLM Publishing working repo, not here — this repo is the reusable method, not the book files.
+Working toolkit, actively used in real production runs. This repo is the reusable *method* — the skills, the rulebooks, the measurement tools — not anyone's book files. Point it at your own manuscript and trim size.
