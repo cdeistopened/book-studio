@@ -1,3 +1,12 @@
+---
+name: cover-concept
+description: >-
+  Generate book cover concepts by analyzing bestselling covers in the target category,
+  extracting design patterns, and producing detailed cover briefs + AI image prompts.
+  Use when designing a book cover for any project — Amazon KDP, print, or digital
+  distribution.
+---
+
 # Cover Concept Generator
 
 Generate book cover concepts by analyzing bestselling covers in the target category, extracting design patterns, and producing detailed cover briefs + AI image prompts.
@@ -53,7 +62,7 @@ Generate 3-5 distinct cover concepts. For each:
 
 ### Phase 4: AI Image Generation
 
-For each concept, generate a cover mockup using the nano-banana-image-generator skill or similar:
+For each concept, generate a cover mockup using the image-generator skill or similar:
 
 **Prompt template:**
 ```
@@ -92,14 +101,27 @@ From competitive analysis of Amazon bestsellers:
 7. **Author credential placement:** For credentialed authors (PhD, MD), the credential goes right under the name. It's a trust signal.
 8. **Subtitle sells the benefit.** Title = curiosity. Subtitle = "here's what you get." Both must be readable at thumbnail.
 
-## Test Cases
+## Series covers: lock the datums (CLM reprints, 2026-08-02)
 
-- Master Your Mind (Dr. Richard Louis Miller) — current: glowing orb on blue. Direction: bold text-forward, minimal imagery.
-- Aging Well / [new title TBD] — category: aging/psychology. Direction: authority + warmth.
+When a cover system spans multiple titles (a reprint set, an imprint line), per-cover optical
+balancing quietly drifts the shared geometry: on the CLM set the art-plate top edge and the
+author-line baseline sat at three different heights across three "matching" covers, so the set
+reads as cousins, not siblings, on a shelf. Fix by declaring the **series datums** once —
+title-block top, art-plate top edge + width, insignia slot, author baseline, all as measurements
+from trim — and letting only the *type within the title block* flex per title (1-line vs 2-line
+titles absorb their difference inside the block, never by moving the plate). Encode the datums
+in the cover generator as named constants, not per-cover tweaks; a datum change is a series-wide
+rebuild by definition.
+
+### Fine-Press & Scholarly Reprint Execution Path (2026-11-11)
+
+For serious nonfiction, historical reprints, and multi-volume imprint libraries:
+1. **Real public-domain art (>300 PPI at placed size), never AI classical pastiche:** Source verified museum/archive scans (Wikimedia Commons API `iiprop=url|size`, Musée d'Orsay, MFA Boston, Wellcome Collection 16th-century woodcuts) and re-ink period woodcuts cleanly onto the exact paper ground (`#F2ECDD`) rather than prompting an image generator to imitate oil paint or woodcut.
+2. **Deterministic HTML/CSS typesetting via `kdp-cover-wrap/scripts/series_cover_builder.py`:** Never ask an image model to render display typography, subtitles, back-cover copy, or spines. Present 3 complete, gate-verified full-wrap directions (`quarter-cloth` hinge overhang + brass fillet, `cream-woodcut` Chiswick letterpress border, `forest-monumental` dark cloth & gold) rendered from one `cover-manifest.json`, complete with a `200 × 320 px` Amazon search-results thumbnail strip on pure `#FFFFFF` so legibility is tested under real buying conditions.
 
 ## Dependencies
 
 - Web search for Amazon category browsing
 - Screenshot/browse tools for cover analysis
-- nano-banana-image-generator or gemini-imagegen for mockup generation
-- Image editing for text overlay (manual step)
+- `image-generator` / `kdp-cover-wrap` (`series_cover_builder.py` for deterministic wrap typography)
+- Image editing for text overlay (when compositing panels outside HTML/CSS)

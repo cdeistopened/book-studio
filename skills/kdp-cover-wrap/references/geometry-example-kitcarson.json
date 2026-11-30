@@ -1,0 +1,29 @@
+{
+  "dpi": 300,
+  "bleed": 37.5,
+  "trim_w": 1800,
+  "trim_h": 2700,
+  "spine_w": 54.05,
+  "barcode": {
+    "w_in": 2.0,
+    "h_in": 1.2,
+    "margin_in": 0.25
+  },
+  "safe_margin_in": 0.125,
+  "spine_text": {
+    "cap_height_px": 15.4,
+    "text_height_px": 22
+  },
+  "text_boxes": [
+    [1968, 2332, 3622, 2444],
+    [1968, 2527, 3622, 2605],
+    [2042, 960, 2542, 1280]
+  ],
+  "placed_art": [
+    {
+      "name": "front art",
+      "art_px": [1024, 1536],
+      "placed_px": [1837, 2775]
+    }
+  ]
+}

@@ -62,3 +62,26 @@ The QA print edition opens with a short CLM publisher's note: 2–3 sentences of
 - Copyright page must NOT carry a folio or running head.
 - Front matter paginates independently of the interior (roman vs arabic) — see hard-won-rules.md.
 - Total page count even and ≥ 24 after front/back matter are in.
+
+## Epigraph / motto pages (added 2026-08-05, Guide Abrégé)
+
+A motto or epigraph page is quiet by construction: display caps + a hairline rule + an
+italic translation line, no running head, no folio, mostly white space. Classic placement
+is the **verso facing the section it heralds** — that costs zero pages. Giving it its own
+recto forces two extra blank versos (+2pp, new spine, cover recompose); see
+`rework-pass.md` → pagination lock before choosing.
+
+## Structural edits to front matter — the splice trap
+
+Front-matter sections injected by a rethread script are usually spliced **by index**.
+Cutting one section (a frontispiece) silently shifts every later splice: the ToC lands
+inside the preface's opening block, consumes the recto its `break-before:right` reserved,
+and skews the ToC's own folio references by one. After ANY front-matter structural change:
+verify each splice anchor, re-check which side every section opens on, and re-read the ToC
+folios (use `target-counter` so they self-correct). Full discipline: `rework-pass.md`.
+
+## ToC layout
+
+A ToC list must span the full text measure — auto side-margins shrink-wrap it to its
+widest entry, collapsing the dot leaders and floating a narrow column mid-page. Titles at
+the left margin, folios flush right, real leaders.

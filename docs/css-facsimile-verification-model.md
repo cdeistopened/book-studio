@@ -10,7 +10,7 @@
 
 | Asset | Where | Role |
 |---|---|---|
-| `css-facsimile` skill | `.claude/skills/css-facsimile` → `Root/.ok/skills/` | Method + staffing + quickstart for any new issue |
+| `css-facsimile` skill | `skills/css-facsimile/` | Method + staffing + quickstart for any new issue |
 | RULEBOOK.md | `v11n3-run/` | The distilled per-page loop — a bench reads this and nothing else |
 | PIPELINE.md / LEARNINGS-RUN.md / CALIBRATION.md | `v11n3-run/` | Architecture, rationale, measured exemptions |
 | `measure.py` | `v11n3-run/` | Scan-derived arithmetic: cap-heights, flush deltas, gaps |

@@ -26,17 +26,17 @@ Or: inside a KDP book setup, "Paperback Content" → "Book Cover" → "Download 
 
 | Paper | Inches/page | Formula |
 |---|---|---|
-| Cream | 0.002252 | `pages × 0.002252" × 300 dpi` |
-| White | 0.0025 | `pages × 0.0025" × 300 dpi` |
+| White | 0.002252 | `pages × 0.002252" × 300 dpi` |
+| Cream | 0.0025 | `pages × 0.0025" × 300 dpi` |
 | Color (premium) | 0.002347 | `pages × 0.002347" × 300 dpi` |
 
-Examples (cream):
-- 200 pages → 0.450" → 135 px
-- 250 pages → 0.563" → 169 px
-- 300 pages → 0.676" → 203 px
-- 400 pages → 0.901" → 270 px
+Examples (cream, 0.0025"/page; corrected 22 Nov 2026, these were white values labelled cream):
+- 200 pages → 0.500" → 150 px
+- 250 pages → 0.625" → 188 px
+- 300 pages → 0.750" → 225 px
+- 400 pages → 1.000" → 300 px
 
-**KDP rounds the spine** — trust the template PNG over the calculator. Spine text appears only on books with 100+ pages.
+**KDP rounds the spine** — trust the template PNG over the calculator. Spine text needs at least 79 pages (80 in Cover Creator); KDP rejects a cover with spine text below that (KDP help G201953020, checked 22 Nov 2026).
 
 ## Template zone colors (standard KDP PNG)
 

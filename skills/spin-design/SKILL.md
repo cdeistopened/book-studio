@@ -1,6 +1,8 @@
 ---
 name: spin-design
-description: Scaffold a self-contained design-handoff subfolder inside the current project, then hand off to an open-ended Claude Design session. Use when the user says "spin up a design folder", "/spin-design", "prepare a design subfolder", "make a design handoff", "kick off a Claude Design session for this", or wants to design/redesign a cover, interior, page, brand, or visual asset and needs the package + brief assembled. Infers the design objectives from the current conversation.
+description: Scaffolds a self-contained design-handoff subfolder and hands off to
+  a Claude Design session. Use for "spin up a design folder", "/spin-design", or designing/redesigning
+  a cover, interior, page, brand, or visual asset needing a brief package.
 ---
 
 # spin-design

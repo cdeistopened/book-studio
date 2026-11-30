@@ -1,6 +1,6 @@
 # Proper nouns / domain terms the spell-checker should NOT flag.
 # One per line, case-insensitive. Project-extendable — add names as they appear.
-# --- The Ten Commitments (RLM) ---
+# --- Example project domain terms ---
 Tiburon
 Mendocino
 Willits

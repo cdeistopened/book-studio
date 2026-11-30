@@ -1,6 +1,9 @@
 ---
 name: manuscript-finisher
-description: Layered proofread + copyedit for a finished manuscript before layout. A deterministic, zero-token first pass (LanguageTool + Vale) catches spelling/grammar/style/typography; an agent auto-applies the mechanical fixes and surfaces the judgment calls; then parallel subagents run construal-level passes (cross-chapter redundancy + internal consistency, voice/AI-tells, line-level Chicago copyedit). Use when finalizing a book interior, when asked to "proofread / copyedit / finish / clean up the manuscript," enforce a style guide (Chicago), or make punctuation/quoting consistent before typesetting. NOT for drafting or developmental editing.
+description: Layered proofread & copyedit for finished manuscripts. Covers spelling,
+  grammar, style, internal consistency, voice, & Chicago-style line edits. Use to
+  "proofread/copyedit/finish manuscript", enforce style, or ensure consistency before
+  typesetting.
 ---
 
 # Manuscript Finisher
@@ -8,6 +11,10 @@ description: Layered proofread + copyedit for a finished manuscript before layou
 Finishing pass for a manuscript that is **content-complete** and headed for layout. The point is to spend tokens only where judgment is needed: cheap local tools do the mechanical work; agents do the thinking.
 
 Default style guide: **Chicago**. Default typography (house): curly quotes/apostrophes (' ' " "), tight em dashes (word—word). Both are configurable in `config/`.
+
+> **Note on spaced dashes:** `scripts/normalize_typography.py` converts spaced dashes to tight em dashes (`word—word`). If your house style uses spaced en dashes (` – `), customize or skip that rule before running Layer 1.
+
+> **Corpus books ("in his own words", added 7 Nov 2026):** the author's quoted words are source, not copy. Run every layer on editor text only (questions, preface, intros, captions, notes); leave spelling, grammar, numerals and punctuation inside his passages as the source has them, and re-run `provenance-check` after the pass.
 
 ## The four layers (high token-efficiency → high judgment)
 
@@ -37,7 +44,7 @@ Re-run Layer 0 after fixing; AUTO should drop to ~0, leaving only REVIEW.
 Spawn one agent per lens over the **whole manuscript** (not per chapter — these need cross-chapter view). Each returns findings only; it does not edit. Lenses:
 
 1. **Redundancy + internal consistency (macro).** Stories/frameworks/quotes repeated across chapters (full retell vs. callback); names/dates/ages/numbers that contradict each other across chapters (e.g. "three years" vs "five years"; a surgeon named two ways; a place spelled two ways). This is the lens the linters cannot do.
-2. **Voice + AI-tells (register).** Does it sound like the author? Run the project's voice spec (for RLM: `rlm-stylometry` + `de-ai-tell`; for non-RLM books the generic AI-tell spec is `.claude/skills/clear-writing/references/forbidden-patterns.md`). Flag staccato piles, correlative "not just X but Y," manufactured framing, post-quote summary, hedge stacks.
+2. **Voice + AI-tells (register).** Does it sound like the author? Check against your project's voice spec and AI-tell patterns. Flag staccato piles, correlative "not just X but Y," manufactured framing, post-quote summary, hedge stacks.
 3. **Line-level copyedit adjudication (micro).** Take the Layer-0 REVIEW list and rule on each: which LanguageTool/Vale flags are real (apply) vs. false positives or intentional voice (reject, with reason). Enforce Chicago consistency on numbers, hyphenation, serial commas, capitalization.
 
 Orchestrate with the Workflow tool (pipeline by lens) or a `parallel()` Agent fan-out. Keep each agent read-only; collect structured findings.
@@ -58,6 +65,26 @@ content-complete chapters
    → hand to layout
 ```
 
+## Two standing checks Charlie added on the Ten Commitments chapter review (2026-08-25)
+
+**Never surface a typo for him to see.** His words: *"You should never surface these kinds of typos
+for me to see. At a minimum you should go through and do the typo fixes before I even look at it."*
+A chapter card in his column has already been through Layer 0/1 with AUTO applied. Handing him a
+review surface that still carries mechanical errors spends his attention on work the pipeline was
+built to do. Fix first; his pass is for judgment, not proofreading.
+
+**Add these two to the per-chapter check list**, because both recurred across chapters and he
+wanted them caught in bulk rather than chapter by chapter:
+
+- **Throat-clearing scaffolds.** The pattern *"Here is the practice. Here is the tool. Now the
+  question that matters."* and its variants — announcing the move instead of making it. Strike
+  them; they read as an outline that survived into the prose.
+- **Punchy-sentence pileups.** *"Way too many punchy sentences in a row."* Short declaratives are
+  a seasoning; four or five consecutive ones flatten the chapter into a slogan wall. Vary the
+  cadence.
+
+Also watch for **orphaned fragments and collaborator edits that were never papered over** — multi-author passes often leave seams across chapters. When a fix applies manuscript-wide, do it in bulk in one pass rather than surfacing it once per chapter.
+
 ## Config
 - `config/.vale.ini` + `config/styles/Manuscript/*.yml` — house typography + repetition rules. Add Chicago/proselint packages with `vale sync` if network/disk allow (optional; the built-ins + custom rules work offline).
 - `config/allowlist.txt` — proper nouns/domain terms the spell-checker must not flag. **Extend per book.**
@@ -65,4 +92,12 @@ content-complete chapters
 ## Notes
 - LanguageTool runs on a markdown-stripped, line-preserving copy so line numbers map back to the source.
 - House style allows em dashes (set tight); the EN_QUOTES/DASH LanguageTool rules are disabled so they don't fight the normalizer.
-- Borrows from: `book-quality-loop` (judge structure), `de-ai-tell` + `rlm-stylometry` (voice/AI-tells; `rlm-stylometry` is a scoped skill at `Creative Intelligence Agency/clients/rlm/.claude/skills/rlm-stylometry/`), the cross-chapter redundancy method from RLM book integration.
+- Borrows from judge-based chapter quality checks, voice/AI-tell specs, and cross-chapter redundancy analysis.
+
+## Final proofread fan-out (added 2026-07-08, validated on Ten Commitments 41K words)
+
+For the last pre-print read of an ASSEMBLED manuscript (post-finishing), a report-only fan-out works better than re-running the full finisher: **6 Sonnet section-proofreaders (~200–300 lines each, strict scope: typos/grammar/typography ONLY, max-40-findings cap) + 1 whole-book consistency agent** (fact repeats, name spellings, number style, chapter-title wording vs. the intro list, story duplication). Findings compile into a `PROOFREAD-REPORT-<date>.md` with tiers: must-fix / verify-with-author / mechanical batch / **false positives cleared**. Gotchas:
+
+- **Check the book's own coinages before accepting a "garbled" flag.** Agents flagged "pristine RxN" and "the transporter" as errors — both were the book's own terms. The lead reviews every garble-flag against the full-book vocabulary before it reaches the report.
+- **Batch fixes by exact-string replace fail on invisible NBSPs.** "Dr. Walter Longo" wouldn't match because the source had `Dr.\xa0Walter`. Assert each replacement's count==1, and when a match count is 0, grep the target words separately and print the `repr()` context before concluding it's absent.
+- **Agents' age/date math flags beat prior "verified" notes.** The consistency agent caught a "thirty-seven years earlier" that a previous finishing pass had signed off — re-derive the arithmetic from the manuscript's own statements, not from the earlier log.

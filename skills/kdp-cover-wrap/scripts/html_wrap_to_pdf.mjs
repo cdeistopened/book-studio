@@ -13,9 +13,22 @@
 //      box is exact — only the page box is off — so a same-length byte
 //      replacement is safe and avoids re-encoding images.
 //   2. Waits for webfonts + images before printing.
-import { chromium } from '/Users/charliedeist/.npm-global/lib/node_modules/agent-browser/node_modules/playwright-core/index.mjs';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+
+async function loadPlaywright() {
+  const candidates = [
+    process.env.PLAYWRIGHT_PATH,
+    'playwright-core',
+    'playwright',
+  ].filter(Boolean);
+  for (const p of candidates) {
+    try {
+      return await import(p);
+    } catch (_) {}
+  }
+  throw new Error('playwright-core or playwright not found (install locally or set PLAYWRIGHT_PATH)');
+}
 
 const [html, out, wIn, hIn] = process.argv.slice(2);
 if (!html || !out || !wIn || !hIn) {
@@ -23,8 +36,10 @@ if (!html || !out || !wIn || !hIn) {
   process.exit(1);
 }
 
+const { chromium } = await loadPlaywright();
+const chromePath = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const browser = await chromium.launch({
-  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  ...(existsSync(chromePath) ? { executablePath: chromePath } : {}),
 });
 const page = await browser.newPage();
 await page.goto('file://' + resolve(html).replace(/ /g, '%20'), { waitUntil: 'networkidle' });

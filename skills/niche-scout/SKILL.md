@@ -23,7 +23,7 @@ Evaluate whether a keyword/topic is a profitable KDP publishing niche. Based on 
 Run the keyword volume script to get Amazon search volume and related keywords:
 
 ```bash
-python3 ~/.claude/skills/niche-scout/scripts/keyword-volume.py "$ARGUMENTS"
+python3 scripts/keyword-volume.py "$ARGUMENTS"
 ```
 
 This returns:
@@ -38,7 +38,7 @@ This returns:
 Run the BSR scraper to get Best Seller Rank for top books:
 
 ```bash
-python3 ~/.claude/skills/niche-scout/scripts/bsr-scraper.py "$ARGUMENTS"
+python3 scripts/bsr-scraper.py "$ARGUMENTS"
 ```
 
 This runs two Apify calls:
@@ -133,3 +133,29 @@ Before committing to a niche, ALL boxes must check:
 - **listing-optimizer** — Write description + select categories
 - **deep-research** — For deeper market analysis on borderline niches
 - **seomachine** — For Google keyword data (complements Amazon data)
+
+---
+
+## Amazon search volume — two traps (validated 2026-07-26)
+
+Both found by running `keyword-volume.py` live against an agricultural-reprint niche. They bite silently: the API returns confident numbers that mean something other than what you assume.
+
+**1. Unqualified subject terms are contaminated by non-book products.** DataForSEO's Amazon volume is all-departments. `"alfalfa"` returned **24,197/mo** — supplement and seed shoppers, not readers. `"plum trees"` 5,722 — live plants. A subject term is only a book signal when the subject has no physical product of the same name.
+
+**2. Nobody searches `"<subject> book"`.** `"market gardening book"`, `"barn plans book"`, `"family cow book"`, `"alfalfa book"` all returned **None** (below threshold). Appending "book" does not qualify intent, it just falls off the data.
+
+**What to query instead: the artifact the buyer wants.** `"chicken coop plans"` → **9,200/mo**, the largest book-intent phrase in that whole niche. `"farm building plans"`, `"poultry house plans"` also registered. Buyers search for the *thing they're trying to make or fix*, and a how-to book is the answer to that search.
+
+## Reprint niches: the price-gap rule beats the demand rule
+
+For public-domain reprints specifically, demand is necessary but not sufficient — the scan mills (Kessinger, Forgotten Books, Palala) have already tested demand at their own expense, and their listing tells you the answer for free:
+
+| Existing edition | Read |
+|---|---|
+| Cheap (≤$10) **and** heavy reviews (100+) | **Skip.** Served — however high the free-scan download count |
+| Clustered **$26–40** with thin reviews | **Build zone.** Scan dumps holding an umbrella over your price |
+| No edition at all | Prove demand independently before assuming opportunity |
+
+Worked example: *Handy Farm Devices* (1912) had 42,616 archive.org downloads — and $8.99 / 204 reviews on Amazon. High interest, zero opportunity. *Poultry Architecture* (1902) had 8× fewer downloads and $25.95–$30.95 with thin reviews — the better build.
+
+**Free ranking pass before any Amazon call:** `archive.org/advancedsearch.php?q=publisher:("<publisher>")&fl[]=downloads&sort[]=downloads+desc` returns the publisher's whole catalog with download counts, unauthenticated, one call. Dedupe by title, strip periodicals/directories/almanacs, and you have a ranked corpus for $0. Only the top ~40 need an Amazon lookup.

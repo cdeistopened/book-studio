@@ -1,0 +1,11 @@
+Trace the attached halftone photograph of {SOURCE} ({CAPTION}) into a crisp steel-engraving-style print for a black-and-white book. This is a TRACE of this exact photograph, not a new portrait: keep every element where it is in the source.
+
+FRAMING (copy exactly): the output canvas has the same proportions as the attached image. The head occupies the same size and position as in the source (head top about 21 percent down from the top, chin about 62 percent down, face centred slightly left of the canvas middle). The bust is cut off at the same place, the bottom edge of the source, where the coat simply runs out; do not enlarge, shrink, crop or recentre the figure, and do not add an oval vignette.
+
+LIKENESS (copy exactly): the same man at the same age, with no smoothing, beautifying or youthening. Keep the deep-set eyes, the furrowed brow, the heavy lines from nose to mouth, the thin closed mouth, the stubble on the chin and cheek, the high bare forehead and the exact hairline. Same head angle and same expression. Hair as in the source: long, parted, waving to the shoulders, darkest behind the ear.
+
+CLOTHING (copy exactly): {SUBJECT_DETAILS}. Count: EXACTLY FOUR buttons are visible, in the same four places as the source (one at the upper right of the open lapel, one at lower left, one right-of-centre below it, one at the bottom right), and no others. No pockets, no pocket flaps, no plackets, no seams, no added folds. The coat is drawn with simple broad hatching only where the source has shadow. Shoulder strap with its single small insignia on the right, as in the source.
+
+STYLE: fine engraved line work (parallel hatching, cross-hatching, stipple) that follows the forms, pure black ink #000000 on a flat pure white #FFFFFF. No gray, no halftone dots, no gradients, no continuous tone. Every tone is discrete black lines and dots. Sharp, crisp, print-ready.
+
+BACKGROUND: plain pure white #FFFFFF everywhere outside the figure. No border, no frame, no scenery, no vignette, no caption, no text, no signature. Remove all scan noise, stains and specks. Do not invent any detail that is not in the photograph.

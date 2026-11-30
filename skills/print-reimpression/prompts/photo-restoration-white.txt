@@ -1,0 +1,13 @@
+Restore the attached halftone photograph of {SOURCE} ({CAPTION}) as a clean, sharp, continuous-tone black-and-white photographic print, as if printed fresh from the original negative. This is a RESTORATION of this exact photograph, not a new portrait: every element stays where it is in the source.
+
+FRAMING (copy exactly): the output canvas has the same proportions as the attached image. The head occupies the same size and position as in the source (head top about 21 percent down from the top, chin about 62 percent down, face centred slightly left of the canvas middle). The bust is cut off at the same place, the bottom edge of the source; do not enlarge, shrink, crop or recentre the figure.
+
+LIKENESS (copy exactly): the same man at the same age. Remove the halftone dot pattern, grain and scan noise, but do NOT smooth the skin into plastic, do not beautify or youthen. Keep every wrinkle, the furrowed brow, the lines from nose to mouth, the stubble, the deep-set eyes, the exact hairline. Same head angle and same expression. Recover fine detail in the hair strands, eyelids and collar.
+
+CLOTHING (copy exactly): {SUBJECT_DETAILS}. EXACTLY FOUR buttons are visible, in the same four places as the source, and no others. No added pockets, plackets, seams or folds. Shoulder strap with its single small insignia on the right, as in the source.
+
+TONE: sharp, high-resolution, true deep blacks in the hair and coat, clean mid-grays in the face, no color. No halftone dots, no blur, no painterly look, no illustration or engraving look; it must still be a photograph.
+
+BACKGROUND: plain pure white #FFFFFF everywhere outside the figure, with the coat and shoulders fading softly to white along the bottom and sides as in the source. No paper texture, no border, no frame, no vignette, no caption, no text, no signature. Do not invent any detail that is not in the photograph.
+
+WHITE SPACE (the author wants more pure white on the page, without changing the figure): keep the figure at exactly the same size and position as in the source, not larger; the head, shoulders and buttons do not move or grow. Below the second row of buttons and along the left and right sides, the dark coat fades softly and gradually to pure white paper, with no hard cut and no flat dark edge. Highlights on the white collar and the face are allowed to reach paper white. The background is pure #FFFFFF with a generous white margin on all four sides. Still exactly four buttons, no other change.

@@ -1,11 +1,16 @@
 ---
 name: css-facsimile
-description: Re-typeset a scanned magazine/book page (or whole issue) as a pure-vector CSS facsimile — real type, no raster text, no upscaling, resolution-independent at print. Page-anchor fidelity standard (first/last words match the scan; headers keep their scan columns; free threading otherwise). Use for "CSS facsimile", "typeset facsimile", "no-pixels facsimile", "vector reprint of a scan", or scaling the Cross & Plough v11n3 method to other issues/projects. Companion to facsimile-edition (the image-gen lane, now reserved for ART only).
+description: Re-typeset a scanned magazine/book page as a pure-vector CSS facsimile
+  — real type, no raster text, page-anchor fidelity to the scan. Use for 'CSS facsimile',
+  'typeset facsimile', 'no-pixels facsimile', or 'vector reprint of a scan'.
 user-invocable: true
-argument-hint: "[issue/page or scan path]"
+argument-hint: '[issue/page or scan path]'
 ---
 
 # CSS Facsimile (the "no pixels" lane)
+
+> Status note (2026-08): the description's "image-gen lane reserved for ART only" is outdated — the image lane is the live product line again via the Cross & Plough rig (`Cross & Plough/facsimile-editions/rig/SKILL.md`, Codex-native generation). This CSS lane received no August work; its method below stands as of the v11n2 run. <!-- provenance: facsimile-editions/LEVEL-SET-facsimile-20260816.md -->
+
 
 Proven zero-to-one: Cross & Plough v11n3 (Ladyday 1945), 16/16 pages, 2026-07-03 — full issue = 872KB pure vector vs 17MB image-gen. Reference run: `CIA/publishing/CLM Publishing/Cross & Plough/_facsimile_css/v11n3-run/`.
 
@@ -40,6 +45,16 @@ Typeset text is always vector. Art (mastheads, cuts, plates) = raster, REUSED fr
 - **Footnote rules match the SOURCE's convention** (C&P = full column width), not book front-matter conventions; reserve the footnote's height in the flow (absolute-positioned footnotes + flush retunes = overlap bug).
 - **Opener heads are usually a house constant** — v11n3's all cluster 17.3–18.7pt cap-height. Measure once, spec once.
 - **Review-studio** (`v11n3-run/review-studio/`, generalize per consolidation plan): pair-mode annotations (left box then right), cache-busted image loads. GOTCHA: annotations persist in localStorage across rounds — reviewer must "Clear all" after each export or the next export re-ships resolved items as if unfixed.
+
+## Learned in the v11n2 run (2026-07-09) — in both RULEBOOK copies, summarized here
+
+- **ITALICS are the lane's blind spot (hard rule, promoted):** OCR-split transcripts carry little/no italic markup and NO deterministic gate can catch a missing italic (same words either way) — 4 misses across 3 benches in one run. Scan-verify EVERY italic span by crop at classify time; "obviously title-like" instinct misses proper-noun periodicals mid-sentence and author-flagged emphasis ("(Italics ours)").
+- **Normalized canvases are never measurement ground truth** — `normalized/NN.png` re-centers on a synthetic canvas; it mistuned v11n3 round-6 flush targets AND shipped render-vs-render comparison panels in v11n2, same day it was codified. Measure margins/flush off the RAW scan only.
+- **Irregular art is measured by localizing extremes first**: threshold sweeps swing wildly on real scan paper (150→220 gave 5.81→8.33in on the v11n2 cartoon); visually pin the true ink extremes, then measure narrow windows.
+- Leading is per-page, not a house constant (line-pitch measured off the scan, extrapolated linearly from one rendered data point); per-column independent leading is the default expectation under `.cp-cols`, not an escalation.
+- Folio-digit/content collision recurred 3× — the post-gate checklist now includes cropping the digit corner.
+- Cross-family blind judging (see facsimile-edition skill's judge section) grades this lane ~4/10 as a FACSIMILE — faithful threading/anchors, but face substitution + optical lightness read immediately. The CSS product is a fine-press re-edition; sell it as that.
+- Origin note for rule 0c and the phase policy (run hot on the first pages): Charlie, 2026-07-02 — "I am wondering if I derailed you earlier forcing you to overoptimize on token savings versus just trying to do the whole job right." Fidelity first, cheapness second.
 
 ## Per-issue quickstart
 

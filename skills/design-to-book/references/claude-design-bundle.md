@@ -1,22 +1,17 @@
 # Claude Design bundle → book (workflow variant)
 
-Merged 2026-07-01 from the home-dir skill copy (`~/.claude/skills/design-to-book`, preserved at `design-to-book.merged-into-root-20260701`). Use this variant when the design comes from a **Claude Design bundle** instead of a cloned scaffold. Same three-layer decoupling as the main skill.
+Use this variant when the design comes from a **Claude Design bundle** instead of an existing project scaffold. Same three-layer decoupling as the main skill.
 
-> **Reference implementation (copy this, don't reinvent):**
-> `Creative Intelligence Agency/publishing/Guide Abrege/book/`
-> — has `design/`, `content/`, `src/` (build.mjs, rethread.mjs, build-flow.mjs, pdf.mjs,
-> reader.js, preview-nav.js, build-preview.mjs), and the docs `README.md`, `PIPELINE.md`,
-> `LEARNINGS.md`. Clone its structure for a new book.
+> **Scaffold structure (copy this, don't reinvent):**
+> Each book uses `design/`, `content/`, `src/` (`build.mjs`, `rethread.mjs`, `build-flow.mjs`, `pdf.mjs`,
+> `reader.js`, `preview-nav.js`, `build-preview.mjs`), plus `README.md`.
 
-> **Collaborative / commentable variant — "Canvas Studio" (Conspire v2):** to make a
+> **Collaborative / commentable variant:** to make a
 > design-to-book render reviewable (a non-technical collaborator leaves comments/suggestions
 > that re-anchor across rebuilds), emit a stable **block-manifest** (opaque block ids +
 > normalized-text `textHash`) alongside the HTML, anchor comments with layered **W3C selectors**
 > (BlockID + fuzzy TextQuote + TextPosition), and re-anchor on rebuild with a **relocation pass**
-> (id → intra-block fuzzy → cross-block heal-as-unconfirmed → orphan tray; never CRDT). Working
-> reference: `Creative Intelligence Agency/clients/case/Wonderbliss/book-interior/stage/`
-> (`lib/{normalize,manifest,anchors,relocate}.mjs`, 28 tests). Plan:
-> `Creative Intelligence Agency/conspire/docs/plans/2026-06-04-001-feat-conspire-canvas-studio-plan.md`.
+> (id → intra-block fuzzy → cross-block heal-as-unconfirmed → orphan tray; never CRDT).
 
 ## Architecture
 
